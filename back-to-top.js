@@ -1,12 +1,15 @@
 (function () {
     "use strict";
 
+    if (document.getElementById("back-to-top")) return;
+
     var tombol = document.createElement("button");
 
     tombol.id = "back-to-top";
     tombol.type = "button";
     tombol.innerHTML = "&#8593;";
     tombol.setAttribute("aria-label", "Kembali ke atas");
+    tombol.title = "Kembali ke atas";
 
     tombol.style.cssText = `
         position: fixed;
@@ -30,11 +33,14 @@
     document.body.appendChild(tombol);
 
     function periksaScroll() {
-        tombol.style.display =
-            window.scrollY > 100 ? "flex" : "none";
-    }
+        var posisi =
+            window.pageYOffset ||
+            document.documentElement.scrollTop ||
+            document.body.scrollTop ||
+            0;
 
-    window.addEventListener("scroll", periksaScroll);
+        tombol.style.display = posisi > 100 ? "flex" : "none";
+    }
 
     tombol.addEventListener("click", function () {
         window.scrollTo({
@@ -42,6 +48,12 @@
             behavior: "smooth"
         });
     });
+
+    window.addEventListener("scroll", periksaScroll, {
+        passive: true
+    });
+
+    window.addEventListener("pageshow", periksaScroll);
 
     periksaScroll();
 
