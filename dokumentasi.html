@@ -261,6 +261,58 @@ Dokumentasi karya tulis Kawruh Sejati
 
 <script src="navigasi.js"></script>
 <script src="footer.js"></script>
-<script src="back-to-top.js"></script>
+
+<button id="back-to-top" aria-label="Kembali ke atas">
+    ↑
+</button>
+
+<style>
+#back-to-top {
+    position: fixed;
+    right: 20px;
+    bottom: 22px;
+    z-index: 999999;
+    width: 50px;
+    height: 50px;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    color: #e0c48c;
+    font-size: 28px;
+    border: 1px solid #c7a66a;
+    border-radius: 50%;
+    background: #21170f;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.5);
+    cursor: pointer;
+}
+</style>
+
+<script>
+(function () {
+    const tombol = document.getElementById("back-to-top");
+
+    function periksaScroll() {
+        const posisi = window.pageYOffset ||
+            document.documentElement.scrollTop ||
+            document.body.scrollTop || 0;
+
+        tombol.style.display = posisi > 100 ? "flex" : "none";
+    }
+
+    window.addEventListener("scroll", periksaScroll, {
+        passive: true
+    });
+
+    tombol.addEventListener("click", function () {
+        window.scrollTo({
+            top: 0,
+            behavior: "smooth"
+        });
+    });
+
+    periksaScroll();
+})();
+</script>
+
 </body>
 </html>
